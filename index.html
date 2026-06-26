@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><script>
+(function(){
+  // Disable right-click
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
+
+  // Disable keyboard shortcuts: Ctrl+U, Ctrl+S, Ctrl+A, Ctrl+C, F12, Ctrl+Shift+I/J/C
+  document.addEventListener('keydown', function(e){
+    var key = e.key ? e.key.toLowerCase() : '';
+    if (e.ctrlKey && ['u','s','a','p'].includes(key)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(key)) { e.preventDefault(); return false; }
+    if (e.key === 'F12') { e.preventDefault(); return false; }
+  }, true);
+
+  // Disable text selection and drag
+  document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); return false; });
+
+  // CSS: disable user-select as soon as possible
+  var s = document.createElement('style');
+  s.textContent = '* { user-select: none !important; -webkit-user-select: none !important; }';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+
   <meta charset="utf-8">
   <title>Bundled Page</title>
   <style>
